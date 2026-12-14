@@ -371,7 +371,6 @@ GameObject:
   m_Component:
   - component: {fileID: 317784131}
   - component: {fileID: 317784130}
-  - component: {fileID: 317784128}
   - component: {fileID: 317784129}
   - component: {fileID: 317784132}
   - component: {fileID: 317784135}
@@ -379,6 +378,8 @@ GameObject:
   - component: {fileID: 317784133}
   - component: {fileID: 317784137}
   - component: {fileID: 317784136}
+  - component: {fileID: 317784139}
+  - component: {fileID: 317784138}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -386,21 +387,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &317784128
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 317784127}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7760759eb4fcad94f97ac8e7e56d0405, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveSpeed: 5
-  _rb: {fileID: 0}
-  _isDashing: 0
 --- !u!50 &317784129
 Rigidbody2D:
   serializedVersion: 5
@@ -637,6 +623,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   healthText: {fileID: 1115801510}
+--- !u!114 &317784138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 317784127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0767f952673746dbb9c6b58d13ecf7d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  team: 0
+--- !u!114 &317784139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 317784127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c7feadc8540436996045b0524c97056, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &338754446
 GameObject:
   m_ObjectHideFlags: 0
@@ -961,7 +972,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 46.55
+  m_fontSize: 39.15
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1580,8 +1591,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -0.00018310547, y: -1036.1732}
-  m_SizeDelta: {x: 248.69177, y: 102.15588}
+  m_AnchoredPosition: {x: -0.000061035156, y: 0}
+  m_SizeDelta: {x: 248.692, y: 71.635}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1115801510
 MonoBehaviour:
@@ -1630,10 +1641,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 60.9
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -1914,6 +1925,7 @@ MonoBehaviour:
   playerView: {fileID: 317784136}
   playerHealthView: {fileID: 317784137}
   playerMaxHealth: 100
+  playerDamageable: {fileID: 317784139}
   attackContext: {fileID: 317784134}
   attackPerformer: {fileID: 317784135}
   enemyManager: {fileID: 570435135}
@@ -2017,7 +2029,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 46.55
+  m_fontSize: 39.15
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -2134,7 +2146,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 46.55
+  m_fontSize: 39.15
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
