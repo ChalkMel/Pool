@@ -1,0 +1,113 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &734730252959534486
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6618553506222848997, guid: fc572fe2d1de28f48abe418790082ca8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.7155774
+      objectReference: {fileID: 0}
+    - target: {fileID: 6618553506222848997, guid: fc572fe2d1de28f48abe418790082ca8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.8076709
+      objectReference: {fileID: 0}
+    - target: {fileID: 6618553506222848997, guid: fc572fe2d1de28f48abe418790082ca8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6618553506222848997, guid: fc572fe2d1de28f48abe418790082ca8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6618553506222848997, guid: fc572fe2d1de28f48abe418790082ca8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6618553506222848997, guid: fc572fe2d1de28f48abe418790082ca8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6618553506222848997, guid: fc572fe2d1de28f48abe418790082ca8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6618553506222848997, guid: fc572fe2d1de28f48abe418790082ca8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6618553506222848997, guid: fc572fe2d1de28f48abe418790082ca8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6618553506222848997, guid: fc572fe2d1de28f48abe418790082ca8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8365744717145072704, guid: fc572fe2d1de28f48abe418790082ca8, type: 3}
+      propertyPath: m_Name
+      value: Enemy1 Variant
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 3312629610305401009, guid: fc572fe2d1de28f48abe418790082ca8, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8365744717145072704, guid: fc572fe2d1de28f48abe418790082ca8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8939864258489389823}
+    - targetCorrespondingSourceObject: {fileID: 8365744717145072704, guid: fc572fe2d1de28f48abe418790082ca8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2831125731967353291}
+  m_SourcePrefab: {fileID: 100100000, guid: fc572fe2d1de28f48abe418790082ca8, type: 3}
+--- !u!212 &6845564984435053892 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 6139000372879448274, guid: fc572fe2d1de28f48abe418790082ca8, type: 3}
+  m_PrefabInstance: {fileID: 734730252959534486}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &9091449584851003862 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8365744717145072704, guid: fc572fe2d1de28f48abe418790082ca8, type: 3}
+  m_PrefabInstance: {fileID: 734730252959534486}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8939864258489389823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9091449584851003862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9743003fc3174ab7957563e9e6c48d59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animator: {fileID: 2831125731967353291}
+  spriteRenderer: {fileID: 6845564984435053892}
+  maxHealth: 30
+--- !u!95 &2831125731967353291
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9091449584851003862}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b46b8612b11dfa34db28f8c305c21167, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

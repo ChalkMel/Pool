@@ -1,5 +1,6 @@
 ﻿using System;
 using Pool;
+using Strategy;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour, IPoolableItem
@@ -8,6 +9,7 @@ public class Bullet : MonoBehaviour, IPoolableItem
     private Rigidbody2D _rb;
     [SerializeField] private float lifetime = 2f;
     [SerializeField] private float speed = 10f;
+    [SerializeField] private float damage = 5f;
 
     public void SetCallback(Action callback) => _poolCallback = callback;
 
@@ -51,6 +53,8 @@ public class Bullet : MonoBehaviour, IPoolableItem
     
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (collision.collider.TryGetComponent(out IDamageable dmg))
+            dmg.TakeDamage(damage);
         gameObject.SetActive(false);
     }
 }

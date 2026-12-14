@@ -1,3 +1,4 @@
+using Strategy;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,47 +7,31 @@ namespace Input
     public class InputListener : MonoBehaviour
     {
         [SerializeField] private PlayerController playerController;
-        [SerializeField] private Camera mainCamera;
-    
-        private InputSystem_Actions _inputSystemActions;
-        private Vector2 _mousePosition;
+        [SerializeField] private AttackPerformer attackPerformer;
 
-        private void Awake()
-        {
-            _inputSystemActions = new InputSystem_Actions();
-        }
+        private InputSystem_Actions _actions;
+
+        private void Awake() => _actions = new InputSystem_Actions();
 
         private void OnEnable()
         {
-            _inputSystemActions.Player.Attack.performed += OnAttackPerformed;
-        
-            _inputSystemActions.Enable();
+            _actions.Player.Attack.performed += OnAttackPerformed;
+            _actions.Enable();
         }
 
         private void OnDisable()
         {
-            _inputSystemActions.Player.Attack.performed -= OnAttackPerformed;
-        
-            _inputSystemActions.Disable();
+            _actions.Player.Attack.performed -= OnAttackPerformed;
+            _actions.Disable();
         }
 
         private void Update()
         {
-            _mousePosition = Mouse.current.position.ReadValue();
-            Vector2 moveDirection = _inputSystemActions.Player.Move.ReadValue<Vector2>();
-            playerController.Move(moveDirection);
+            Vector2 move = _actions.Player.Move.ReadValue<Vector2>();
+            playerController.Move(move);
         }
-    
-        private void OnAttackPerformed(InputAction.CallbackContext context)
-        {
-            Vector3 mouseWorldPos = mainCamera.ScreenToWorldPoint(
-                new Vector3(_mousePosition.x, _mousePosition.y, 0)
-            );
-            mouseWorldPos.z = 0;
-        
-            Vector2 shootDirection = (mouseWorldPos - playerController.FirePoint.position).normalized;
-        
-            playerController.Shoot(shootDirection);
-        }
+
+        private void OnAttackPerformed(InputAction.CallbackContext _)
+            => attackPerformer.PerformCurrentAttack();
     }
 }
