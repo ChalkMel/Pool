@@ -12,8 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b1246e2bf2f4276bfdf470b948b1295, type: 3}
   m_Name: New Special Attack Strategy
   m_EditorClassIdentifier: 
+  <Name>k__BackingField: Dashed
+  animationTrigger: AttackSpecial
+  <AccentColor>k__BackingField: {r: 0, g: 0.9923382, b: 1, a: 1}
   dashForce: 15
+  dashDuration: 0.2
   damage: 25
+  hitRadius: 1.5
+  hitOffset: 1.5
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
+  rayLength: 3

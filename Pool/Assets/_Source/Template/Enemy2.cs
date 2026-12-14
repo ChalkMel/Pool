@@ -26,6 +26,7 @@ namespace Template
                 bullet.transform.up = Vector3.left;
                 bullet.Activate();
                 bullet.Launch(Vector3.left);
+                bullet.SetOwner(Bullet.Team.Enemy);
             }
         }
     }

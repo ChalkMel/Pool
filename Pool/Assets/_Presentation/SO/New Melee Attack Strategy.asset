@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8309337f6bb94e5c925ca424247cb024, type: 3}
   m_Name: New Melee Attack Strategy
   m_EditorClassIdentifier: 
+  <Name>k__BackingField: Melee
+  animationTrigger: AttackMelee
+  <AccentColor>k__BackingField: {r: 0.028326511, g: 1, b: 0, a: 1}
   radius: 1.5
   damage: 10
   enemyLayer:

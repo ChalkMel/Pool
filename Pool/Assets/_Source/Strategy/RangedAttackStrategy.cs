@@ -23,6 +23,7 @@ namespace Strategy
                 bullet.transform.up = dir;
                 bullet.Activate();
                 bullet.Launch(dir);
+                bullet.SetOwner(Bullet.Team.Player);
                 AttackDebugDraw.Ray(context.FirePoint.position, dir, rayLenght, AccentColor);
             }
         }

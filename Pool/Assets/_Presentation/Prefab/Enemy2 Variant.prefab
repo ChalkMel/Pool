@@ -61,6 +61,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 3685067036626361906}
   m_SourcePrefab: {fileID: 100100000, guid: 0a4f2c95d389beb4c80c411c8c9086a9, type: 3}
+--- !u!114 &820910952835299304 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4459384461065540230, guid: 0a4f2c95d389beb4c80c411c8c9086a9, type: 3}
+  m_PrefabInstance: {fileID: 3928999952466634094}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5237068000043355320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52f5839e438d4daba52764796f592921, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!95 &1282595129981215909 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 2831125731967353291, guid: 0a4f2c95d389beb4c80c411c8c9086a9, type: 3}
@@ -84,11 +95,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 1282595129981215909}
-  spriteRenderer: {fileID: 7603986805881729066}
+  healthView: {fileID: 820910952835299304}
   maxHealth: 30
   attackCooldown: 1.5
---- !u!212 &7603986805881729066 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 6845564984435053892, guid: 0a4f2c95d389beb4c80c411c8c9086a9, type: 3}
-  m_PrefabInstance: {fileID: 3928999952466634094}
-  m_PrefabAsset: {fileID: 0}

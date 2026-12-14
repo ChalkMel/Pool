@@ -12,3 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1c01fe1e56e47aab6f8a7a6bbd12597, type: 3}
   m_Name: New Ranged Attack Strategy
   m_EditorClassIdentifier: 
+  <Name>k__BackingField: Ranged
+  animationTrigger: AttackRanged
+  <AccentColor>k__BackingField: {r: 0.9688873, g: 0, b: 1, a: 1}
+  rayLenght: 12

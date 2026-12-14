@@ -1,10 +1,17 @@
 ﻿using System;
+using Core;
 using Pool;
 using Strategy;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour, IPoolableItem
 {
+    public enum Team
+    {
+        Player,
+        Enemy
+    }
+
     private Action _poolCallback;
     private Rigidbody2D _rb;
     [SerializeField] private float lifetime = 2f;
@@ -22,7 +29,7 @@ public class Bullet : MonoBehaviour, IPoolableItem
     {
         gameObject.SetActive(true);
     }
-    
+
     public void Launch(Vector2 direction)
     {
         _rb.linearVelocity = direction * speed;
@@ -50,11 +57,23 @@ public class Bullet : MonoBehaviour, IPoolableItem
     {
         gameObject.SetActive(false);
     }
-    
+
+    private Team _ownerTeam;
+
+    public void SetOwner(Team team) => _ownerTeam = team;
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.collider.TryGetComponent(out IDamageable dmg))
+        if (!collision.collider.TryGetComponent(out IDamageable dmg))
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+
+        bool sameTeam = collision.collider.TryGetComponent(out TeamTag tag) && tag.Team == _ownerTeam;
+        if (!sameTeam)
             dmg.TakeDamage(damage);
+
         gameObject.SetActive(false);
     }
 }

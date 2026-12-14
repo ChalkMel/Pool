@@ -1,3 +1,4 @@
+using MVC.Player;
 using Strategy;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -6,12 +7,17 @@ namespace Input
 {
     public class InputListener : MonoBehaviour
     {
-        [SerializeField] private PlayerController playerController;
-        [SerializeField] private AttackPerformer attackPerformer;
-
         private InputSystem_Actions _actions;
+        private PlayerController _player;
+        private AttackPerformer _attackPerformer;
 
         private void Awake() => _actions = new InputSystem_Actions();
+
+        public void Initialize(PlayerController player, AttackPerformer attackPerformer)
+        {
+            _player = player;
+            _attackPerformer = attackPerformer;
+        }
 
         private void OnEnable()
         {
@@ -27,11 +33,12 @@ namespace Input
 
         private void Update()
         {
+            if (_player == null) return;
             Vector2 move = _actions.Player.Move.ReadValue<Vector2>();
-            playerController.Move(move);
+            _player.Move(move);
         }
 
         private void OnAttackPerformed(InputAction.CallbackContext _)
-            => attackPerformer.PerformCurrentAttack();
+            => _attackPerformer?.PerformCurrentAttack();
     }
 }
